@@ -15,6 +15,7 @@
     "compression": "1.8.2",
     "fast-uri": "3.1.9",
     "puppeteer": "$puppeteer",
-    "undici": "6.29.1"
+    "undici": "6.29.1",
+    "globby": "11.1.0"
   }
 }
