@@ -22,7 +22,7 @@ This site collects very little. I do not run accounts, newsletters, payments, or
 
 **Legal basis** — contact form and meeting booking: responding to your request. Analytics: audience measurement (legitimate interest); GoatCounter does not identify individual visitors.
 
-**Retention** — contact messages kept only as long as needed to reply, then deleted. Booking and hosting logs follow Cal.com / GitHub retention. Analytics are aggregate counts, not individual profiles.
+**Retention** — contact messages are used only to reply and are not shared or sold. I keep them as long as useful to handle the exchange and any follow-up. Booking and hosting logs follow Cal.com / GitHub retention. Analytics are aggregate counts, not individual profiles.
 
 **Transfers outside the EU** — Formspree, GitHub, and Cal.com may process data outside the EU under their own policies (linked above). GoatCounter is EU-hosted.
 
@@ -49,7 +49,7 @@ Ce site collecte très peu de données. Pas de comptes, newsletter, paiement ni 
 
 **Base légale** — formulaire et prise de rendez-vous : réponse à votre demande. Statistiques : mesure d’audience (intérêt légitime) ; GoatCounter n’identifie pas les visiteurs individuellement.
 
-**Durée de conservation** — messages du formulaire conservés le temps de répondre, puis supprimés. Réservations et journaux d’hébergement : politiques Cal.com / GitHub. Statistiques agrégées, sans profils individuels.
+**Durée de conservation** — messages du formulaire utilisés uniquement pour répondre, sans partage ni vente. Je les conserve tant qu’ils sont utiles pour traiter l’échange et d’éventuelles suites. Réservations et journaux d’hébergement : politiques Cal.com / GitHub. Statistiques agrégées, sans profils individuels.
 
 **Transferts hors UE** — Formspree, GitHub et Cal.com peuvent traiter des données hors UE selon leurs politiques (liens ci-dessus). GoatCounter est hébergé dans l’UE.
 
