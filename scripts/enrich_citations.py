@@ -2,6 +2,7 @@
 """Fill missing abstracts in _data/citations.yml and refresh _data/scholar.yml.
 
 Uses OpenAlex (author works + abstract_inverted_index) and arXiv API for arxiv URLs.
+scholar.yml is updated only when the fetched count is higher than the stored count.
 Run from repo root: uv run python scripts/enrich_citations.py
 Weekly CI refreshes scholar.yml only: uv run python scripts/enrich_citations.py --scholar-only
 """
@@ -164,6 +165,7 @@ def fetch_scholar_citations(session: requests.Session) -> int | None:
 
 
 def refresh_scholar_yml(session: requests.Session, *, dry_run: bool = False) -> int:
+    """Update scholar.yml only when the fetched citation count is higher."""
     scholar = {}
     if SCHOLAR_PATH.exists():
         scholar = yaml.safe_load(SCHOLAR_PATH.read_text(encoding="utf-8")) or {}
@@ -173,10 +175,23 @@ def refresh_scholar_yml(session: requests.Session, *, dry_run: bool = False) -> 
         print("Scholar badge API failed; leaving scholar.yml unchanged", file=sys.stderr)
         return 1
 
+    print(f"Scholar citations: {citations_count_api}")
+    current = scholar.get("citations")
+    try:
+        current_count = int(current) if current is not None else None
+    except (TypeError, ValueError):
+        current_count = None
+
+    if current_count is not None and citations_count_api <= current_count:
+        print(
+            f"Fetched {citations_count_api} is not higher than stored {current_count}; "
+            "leaving scholar.yml unchanged"
+        )
+        return 0
+
     scholar["citations"] = citations_count_api
     scholar["user_id"] = SCHOLAR_USER_ID
     scholar["updated_at"] = date.today().isoformat()
-    print(f"Scholar citations: {citations_count_api}")
 
     if dry_run:
         print("(dry run — no files written)")
